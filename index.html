@@ -1,0 +1,271 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<title>Suprise for Srestha ❤️</title>
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<style>
+body {
+  margin:0; padding:0;
+  font-family:'Poppins', sans-serif;
+  background: linear-gradient(135deg, #ff9a9e, #fad0c4);
+  text-align:center;
+  color:#fff;
+  overflow-x:hidden;
+}
+h1,p,button {opacity:0; transition: opacity 1s;}
+button {
+  padding:12px 24px;
+  background:#ff4d6d;
+  color:white;
+  border:none;
+  border-radius:20px;
+  font-size:18px;
+  cursor:pointer;
+  margin-top:20px;
+  box-shadow:0 5px 15px rgba(0,0,0,0.2);
+  opacity:0;
+}
+
+/* Envelope container */
+.envelope {
+  width:220px;
+  height:120px;
+  max-width:80vw;
+  margin:20px auto;
+  position: relative;
+  cursor: pointer;
+  perspective:600px;
+}
+
+/* Envelope body */
+.envelope-body {
+  width:100%;
+  height:100%;
+  background:#fdf6e3;
+  border:1px solid #e0c4a0;
+  border-radius:8px;
+  box-shadow:0 8px 15px rgba(0,0,0,0.3);
+  overflow:hidden;
+  position:relative;
+  transform-style: preserve-3d;
+}
+
+/* Flap */
+.envelope-flap {
+  position:absolute;
+  top:0;
+  left:0;
+  width:100%;
+  height:60px;
+  background:#d43f5d;
+  transform-origin:top;
+  transition: transform 0.7s, box-shadow 0.7s;
+  z-index:2;
+  clip-path: polygon(0 0, 50% 100%, 100% 0);
+  box-shadow: 0 5px 10px rgba(0,0,0,0.3);
+}
+
+/* Open flap */
+.envelope.open .envelope-flap {
+  transform: rotateX(180deg);
+  box-shadow: 0 -5px 10px rgba(0,0,0,0.2);
+}
+
+/* Seal */
+.envelope .seal {
+  position:absolute;
+  bottom:10px;
+  left:50%;
+  transform: translateX(-50%);
+  width:35px;
+  height:35px;
+  background: radial-gradient(circle at 30% 30%, #ff5a73, #d43f5d);
+  border-radius:50%;
+  box-shadow:0 3px 6px rgba(0,0,0,0.4);
+  display:flex;
+  justify-content:center;
+  align-items:center;
+  color:white;
+  font-weight:bold;
+  font-size:18px;
+  z-index:3;
+}
+
+/* Bounce animation */
+@keyframes bounce {
+  0%,100%{transform: translateY(0);}
+  50%{transform: translateY(-10px);}
+}
+.envelope.bounce { animation: bounce 1.2s infinite; }
+
+/* Letter inside */
+.letter {
+  display:none;
+  background:#fff;
+  color:#333;
+  padding:20px;
+  margin-top:10px;
+  border-radius:10px;
+  font-size:1.2em;
+  box-shadow:0 8px 15px rgba(0,0,0,0.4);
+  max-height:200px;
+  overflow-y:auto;
+}
+.letter::-webkit-scrollbar {width:6px;}
+.letter::-webkit-scrollbar-thumb {background-color:#ff4d6d; border-radius:3px;}
+
+/* Hearts */
+.heart {
+  position:absolute;
+  font-size:40px;
+  cursor:pointer;
+  animation: float 6s linear forwards;
+  touch-action: manipulation;
+}
+@keyframes float {0%{transform:translateY(0);opacity:1;}100%{transform:translateY(-120vh);opacity:0;}}
+
+/* Instruction text */
+#instruction {font-size:1.3em;color:#fff;margin-bottom:15px;opacity:0;transition:opacity 1s;}
+#gameInstructions{font-size:1.2em;margin-top:10px;color:#fff;opacity:0;transition:opacity 1s;}
+#complimentBox{margin-top:20px;font-size:1.5em;min-height:50px;}
+#finalMessage{display:none;font-size:2em;margin-top:20px;color:#ff1a75;}
+</style>
+</head>
+<body>
+
+<div id="introSection">
+  <h1 id="welcome">For My Kuchuu Puchuu Baby ❤️</h1>
+  <p id="intro">I LOVE YOU SO MUCH HERE IS A SMALL SURPRISE</p>
+  <button id="startBtn">Click to Reveal 💌</button>
+</div>
+
+<div id="envelopeSection" style="display:none;">
+  <h1>Open the envelopes 💌</h1>
+  <p id="instruction">Click on the envelope to open it</p>
+  <div id="envelopes"></div>
+  <div id="letterBox"></div>
+  <button id="playGameBtn" style="display:none;">Click to Play 🎮</button>
+</div>
+
+<div id="gameSection" style="display:none;">
+  <h1>Collect My Love ❤️</h1>
+  <p id="gameInstructions">Tap hearts to see compliments. Collect 5 hearts to unlock a special message!</p>
+  <p id="score">Hearts Collected: 0/5</p>
+  <div id="complimentBox"></div>
+  <div id="finalMessage">🎉 I Love You Forever & Always My Kuchhu Puchuu Srestha❤️ 🎉</div>
+</div>
+
+<script>
+const welcome = document.getElementById("welcome");
+const intro = document.getElementById("intro");
+const startBtn = document.getElementById("startBtn");
+const introSection = document.getElementById("introSection");
+const envelopeSection = document.getElementById("envelopeSection");
+const envelopesDiv = document.getElementById("envelopes");
+const letterBox = document.getElementById("letterBox");
+const playGameBtn = document.getElementById("playGameBtn");
+const gameSection = document.getElementById("gameSection");
+const scoreDisplay = document.getElementById("score");
+const complimentBox = document.getElementById("complimentBox");
+const finalMessage = document.getElementById("finalMessage");
+const gameInstructions = document.getElementById("gameInstructions");
+
+const envelopeCompliments = ["You are my sunshine ☀️","You are my world 🌈"];
+const heartCompliments = ["You’re the cutest girl 💕","You are my cutie patootie pie❤️","You make me so happy 😘","You are the prettiest 💞","I love you 😍","I cant live without you😘","Forever and always ❤️"];
+
+let heartsClicked = 0;
+let heartInterval;
+
+// Fade in intro
+setTimeout(()=> welcome.style.opacity=1,1000);
+setTimeout(()=> intro.style.opacity=1,2000);
+setTimeout(()=> startBtn.style.opacity=1,3000);
+
+startBtn.addEventListener("click",()=>{
+  introSection.style.display="none";
+  envelopeSection.style.display="block";
+  document.getElementById("instruction").style.opacity = 1;
+  setupEnvelopes();
+});
+
+function setupEnvelopes(){
+  envelopeCompliments.forEach(text=>{
+    const env = document.createElement("div");
+    env.className = "envelope bounce";
+    
+    const body = document.createElement("div");
+    body.className = "envelope-body";
+    
+    const flap = document.createElement("div");
+    flap.className = "envelope-flap";
+    
+    const seal = document.createElement("div");
+    seal.className="seal"; seal.innerHTML="❤";
+    
+    body.appendChild(flap);
+    body.appendChild(seal);
+    env.appendChild(body);
+    
+    env.addEventListener("click",()=> openEnvelope(env,text));
+    envelopesDiv.appendChild(env);
+  });
+}
+
+let openedEnvelopes = 0;
+function openEnvelope(env,text){
+  env.classList.remove("bounce");
+  env.classList.add("open");
+  setTimeout(()=>{
+    env.style.display="none";
+    const letter = document.createElement("div");
+    letter.className="letter";
+    letter.textContent = text;
+    letterBox.appendChild(letter);
+    letter.style.display="block";
+    openedEnvelopes++;
+    if(openedEnvelopes === envelopeCompliments.length){
+      playGameBtn.style.display="inline-block";
+      setTimeout(()=>{playGameBtn.style.opacity=1;},100);
+    }
+  },700);
+}
+
+// Hearts game
+playGameBtn.addEventListener("click",()=>{
+  envelopeSection.style.display="none";
+  gameSection.style.display="block";
+  gameInstructions.style.opacity = 1; 
+  startHeartGame();
+});
+
+function startHeartGame(){
+  heartInterval = setInterval(createHeart,1000);
+}
+
+function createHeart(){
+  const heart = document.createElement("div");
+  heart.className="heart";
+  heart.innerHTML="❤️";
+  heart.style.left=Math.random()*window.innerWidth+"px";
+  heart.style.bottom="0px";
+  heart.addEventListener("click",()=>{
+    if(heartCompliments.length>0){
+      const idx = Math.floor(Math.random()*heartCompliments.length);
+      complimentBox.textContent=heartCompliments.splice(idx,1);
+    }
+    heartsClicked++;
+    scoreDisplay.textContent=`Hearts Collected: ${heartsClicked}/5`;
+    heart.remove();
+    if(heartsClicked>=5){
+      finalMessage.style.display="block";
+      clearInterval(heartInterval);
+      document.querySelectorAll('.heart').forEach(h=>h.remove());
+    }
+  });
+  document.body.appendChild(heart);
+  setTimeout(()=>heart.remove(),6000);
+}
+</script>
+</body>
+</html>
